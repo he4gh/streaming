@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamHub - Catálogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilo Geral da Página */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #141414;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+            transition: background 0.8s ease-in-out;
+        }
+
+        /* Fundos Degradê */
+        body.basic-theme {
+            background: linear-gradient(135deg, #141414, #2c2c2c);
+        }
+        body.premium-theme {
+            background: linear-gradient(135deg, #2c1642, #3c2550);
+        }
+        body.gold-theme {
+            background: linear-gradient(135deg, #423b2c, #504425);
+        }
+
+        /* Estilo do Container Principal */
+        .container {
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        /* Título Principal */
+        h1 {
+            color: #e50914;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            transition: color 0.5s ease;
+        }
+
+        /* Catálogo de Filmes */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        /* Estilo de cada Card de Filme */
+        .movie-card {
+            background-color: #2a2a2a;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+        .movie-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 300px; /* Altura fixa para as imagens */
+            object-fit: cover; /* Garante que a imagem cubra o espaço sem distorcer */
+            display: block;
+        }
+
+        .movie-details {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .movie-details h3 {
+            font-size: 1.1em;
+            margin: 0 0 5px 0;
+            line-height: 1.2;
+        }
+
+        .movie-details p {
+            font-size: 0.9em;
+            color: #aaa;
+            margin: 0;
+        }
+
+        /* Estilo do botão "Assistir" - Ajustado para ser sempre visível */
+        .watch-button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #e50914; /* Cor padrão forte */
+            color: #fff; /* Texto branco para contraste */
+            transition: background-color 0.3s ease;
+        }
+        .watch-button:hover {
+            background-color: #ff0b17; /* Cor ao passar o mouse */
+        }
+
+        /* Estilos de Tema (Premium e Gold) */
+        h1.premium-theme { color: #9b59b6; }
+        .movie-card.premium-theme { background-color: #5c3188; }
+        .movie-card.premium-theme .watch-button { background-color: #9b59b6; } /* Mantém a cor do botão para Premium */
+        .movie-card.premium-theme .watch-button:hover { background-color: #794399; }
+
+        h1.gold-theme { color: #ffd700; }
+        .movie-card.gold-theme { background-color: #6e5c2d; }
+        .movie-card.gold-theme .watch-button { background-color: #ffd700; color: #141414; } /* Mantém a cor do botão para Gold com texto escuro */
+        .movie-card.gold-theme .watch-button:hover { background-color: #e5c100; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="page-title">Catálogo StreamHub</h1>
+        <div class="catalog-grid">
+            <div class="movie-card">
+                <img src="https://play-lh.googleusercontent.com/DOruIEOIs1eIXiUfB5Ic_7q_q1frR093BOQ1uA94RgJkUD6x1Vx6twC3IN9ZqPJFt4t9RaEr1paf_dJEoGc" alt="Invocação do Mal">
+                <div class="movie-details">
+                    <h3>Invocação do Mal (2013)</h3>
+                    <p>Duração: 1h 52m</p>
+                    <button class="watch-button" onclick="alert('Assistir Invocação do Mal')">Assistir</button>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://images.justwatch.com/poster/175406854/s718/annabelle.jpg" alt="Annabelle">
+                <div class="movie-details">
+                    <h3>Annabelle (2014)</h3>
+                    <p>Duração: 1h 39m</p>
+                    <button class="watch-button" onclick="alert('Assistir Annabelle')">Assistir</button>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://br.web.img2.acsta.net/c_310_420/pictures/16/04/18/20/43/025084.jpg" alt="Invocação do Mal 2">
+                <div class="movie-details">
+                    <h3>Invocação do Mal 2 (2016)</h3>
+                    <p>Duração: 2h 14m</p>
+                    <button class="watch-button" onclick="alert('Assistir Invocação do Mal 2')">Assistir</button>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://br.web.img3.acsta.net/pictures/17/07/13/19/09/208315.jpg" alt="Annabelle 2">
+                <div class="movie-details">
+                    <h3>Annabelle 2 (2017)</h3>
+                    <p>Duração: 1h 49m</p>
+                    <button class="watch-button" onclick="alert('Assistir Annabelle 2')">Assistir</button>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://br.web.img3.acsta.net/pictures/18/07/18/21/53/1348208.jpg" alt="A Freira">
+                <div class="movie-details">
+                    <h3>A Freira (2018)</h3>
+                    <p>Duração: 1h 36m</p>
+                    <button class="watch-button" onclick="alert('Assistir A Freira')">Assistir</button>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://play-lh.googleusercontent.com/-1lvuvuJzXnUZS2qpOV2clDLsQgK1J7BscxlAIJMj6Dx8Yf6NpWCZqvxvc7sU2Jb3f81dBhMFKbOJ12ENw0_" alt="Annabelle 3">
+                <div class="movie-details">
+                    <h3>Annabelle 3 (2019)</h3>
+                    <p>Duração: 1h 46m</p>
+                    <button class="watch-button" onclick="alert('Assistir Annabelle 3')">Assistir</button>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://br.web.img3.acsta.net/pictures/19/02/21/21/08/0402784.jpg" alt="A Maldição da Chorona">
+                <div class="movie-details">
+                    <h3>A Maldição da Chorona (2019)</h3>
+                    <p>Duração: 1h 33m</p>
+                    <button class="watch-button" onclick="alert('Assistir A Maldição da Chorona')">Assistir</button>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://m.media-amazon.com/images/S/pv-target-images/522e8a27b8f3b4125427719a16b41a2c7a2f0c86731c4fd71d8816b9d56a2687.jpg" alt="Invocação do Mal 3">
+                <div class="movie-details">
+                    <h3>Invocação do Mal 3 (2021)</h3>
+                    <p>Duração: 1h 52m</p>
+                    <button class="watch-button" onclick="alert('Assistir Invocação do Mal 3')">Assistir</button>
+                </div>
+            </div>
+            <div class="movie-card">
+                <img src="https://br.web.img3.acsta.net/pictures/23/07/11/23/06/0833684.jpg" alt="A Freira 2">
+                <div class="movie-details">
+                    <h3>A Freira 2 (2023)</h3>
+                    <p>Duração: 1h 50m</p>
+                    <button class="watch-button" onclick="alert('Assistir A Freira 2')">Assistir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const planType = params.get('plan');
+            const body = document.body;
+            const pageTitle = document.getElementById('page-title');
+            const movieCards = document.querySelectorAll('.movie-card');
+            
+            // Aplica o tema ao body e ao título
+            switch (planType) {
+                case 'premium':
+                    body.classList.add('premium-theme');
+                    pageTitle.classList.add('premium-theme');
+                    break;
+                case 'gold':
+                    body.classList.add('gold-theme');
+                    pageTitle.classList.add('gold-theme');
+                    break;
+                default:
+                    body.classList.add('basic-theme');
+                    break;
+            }
+
+            // Aplica o tema a cada card de filme individualmente
+            movieCards.forEach(card => {
+                card.classList.add(`${planType}-theme`);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamHub - Planos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilo Geral da Página */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a); /* Gradiente mais escuro e sutil */
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden; /* Garante que não apareça barra de rolagem horizontal */
+        }
+
+        /* Container Principal */
+        .container {
+            background-color: rgba(28, 28, 28, 0.8); /* Fundo semi-transparente para profundidade */
+            backdrop-filter: blur(5px); /* Efeito de desfoque no fundo */
+            padding: 50px; /* Aumentado o padding */
+            border-radius: 15px; /* Bordas mais arredondadas */
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); /* Sombra mais pronunciada */
+            max-width: 1000px; /* Aumentado a largura máxima */
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Borda sutil */
+            animation: fadeIn 1s ease-out; /* Animação de entrada */
+        }
+
+        /* Animação de Fade In */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Título Principal */
+        h1 {
+            color: #e50914;
+            font-size: 3.2em; /* Título maior */
+            margin-bottom: 25px; /* Mais espaço */
+            text-shadow: 0 0 15px rgba(229, 9, 20, 0.7); /* Efeito de brilho no título */
+            font-weight: 900; /* Mais negrito */
+            letter-spacing: 2px; /* Espaçamento entre letras */
+            animation: scaleIn 0.8s ease-out; /* Animação no título */
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        p.subtitle {
+            font-size: 1.2em;
+            color: #ccc;
+            margin-bottom: 40px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        /* Container dos Planos */
+        .plans-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 30px; /* Aumentado o espaçamento entre os cards */
+            margin-top: 30px;
+            flex-wrap: wrap; /* Habilita a quebra de linha */
+            /* Removido overflow-x e estilos de scrollbar */
+        }
+
+        /* Estilo de cada Card de Plano */
+        .plan-card {
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            padding: 35px; /* Aumentado o padding */
+            border-radius: 20px; /* Bordas mais arredondadas */
+            flex: 1 1 calc(33.333% - 20px); /* Tenta ocupar 1/3 da largura, ajustando para o gap */
+            max-width: 300px; /* Largura máxima para evitar cards muito grandes */
+            text-align: left;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); /* Sombra mais forte */
+            transition: transform 0.4s ease, box-shadow 0.4s ease, outline 0.4s ease, background 0.4s ease;
+            outline: 3px solid transparent; /* Borda mais grossa transparente */
+            outline-offset: -8px; /* Offset maior para a borda */
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 1s ease-out forwards; /* Animação de entrada individual */
+        }
+
+        .plan-card:nth-child(1) { animation-delay: 0.2s; }
+        .plan-card:nth-child(2) { animation-delay: 0.4s; }
+        .plan-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .plan-card:hover {
+            transform: translateY(-15px) scale(1.04); /* Mais destaque ao passar o mouse */
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.7); /* Sombra ainda mais forte */
+            z-index: 1; /* Garante que o card em foco fique sobre os outros */
+        }
+
+        /* Efeito de brilho ao passar o mouse */
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: transform 0.3s ease-out;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .plan-card:hover::before {
+            transform: rotate(45deg) scale(1.1);
+            opacity: 1;
+        }
+
+        .plan-card h3 {
+            font-size: 2.2em; /* Título do plano maior */
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .plan-card .price {
+            font-size: 3em; /* Preço bem maior */
+            font-weight: 900; /* Mais negrito */
+            margin-bottom: 15px;
+            color: #e50914;
+            text-shadow: 0 0 10px rgba(229, 9, 20, 0.5); /* Sutil brilho no preço */
+        }
+        .plan-card .price span {
+            font-size: 0.45em; /* Ajuste do tamanho do "/mês" */
+            color: #ccc;
+        }
+        .plan-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px; /* Mais espaço antes do botão */
+        }
+        .plan-card li {
+            font-size: 1.1em; /* Texto da lista maior */
+            margin-bottom: 10px; /* Mais espaçamento entre os itens */
+            display: flex;
+            align-items: flex-start; /* Alinha o texto com o check */
+            line-height: 1.4; /* Espaçamento entre as linhas */
+        }
+        .plan-card li::before {
+            content: '✓';
+            color: #4CAF50; /* O checkmark ainda verde, para indicar "certo" */
+            font-size: 1.4em; /* Check maior */
+            font-weight: bold;
+            margin-right: 12px; /* Mais espaço para o check */
+            flex-shrink: 0; /* Impede que o check encolha */
+            text-shadow: 0 0 5px rgba(76, 175, 80, 0.5); /* Brilho no check */
+        }
+        .choose-button {
+            width: 100%;
+            padding: 15px; /* Botão maior */
+            border: none;
+            border-radius: 8px; /* Bordas mais arredondadas */
+            font-size: 1.2em; /* Texto do botão maior */
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #e50914;
+            color: #fff;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .choose-button:hover {
+            background-color: #ff0b17;
+            transform: translateY(-3px); /* Leve levantamento ao passar o mouse */
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Estilos de Cores por Plano - Mais vibrantes */
+        .plan-card.basic:hover { outline-color: #e50914; }
+
+        .plan-card.premium h3 { color: #9b59b6; }
+        .plan-card.premium .price {
+            background: linear-gradient(to right, #9b59b6, #b187ca);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none; /* Remove brilho padrão */
+        }
+        .plan-card.premium .choose-button { background-color: #9b59b6; }
+        .plan-card.premium .choose-button:hover { background-color: #794399; }
+        .plan-card.premium:hover { outline-color: #9b59b6; }
+
+        .plan-card.gold h3 { color: #ffd700; }
+        .plan-card.gold .price {
+            background: linear-gradient(to right, #ffd700, #ffeb99);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none; /* Remove brilho padrão */
+        }
+        .plan-card.gold .choose-button { background-color: #ffd700; color: #141414; } /* Texto escuro no botão Gold */
+        .plan-card.gold .choose-button:hover { background-color: #e5c100; }
+        .plan-card.gold:hover { outline-color: #ffd700; }
+
+        /* Responsividade para manter todos os cards visíveis sem rolagem */
+        @media (max-width: 960px) { /* Ajuste o breakpoint para quando eles devem começar a quebrar linha */
+            .plans-container {
+                gap: 20px; /* Reduz o gap para dar mais espaço aos cards */
+            }
+            .plan-card {
+                /* Permite que os cards se ajustem para caber, mas mantêm uma base de 33.33% */
+                flex: 1 1 calc(33.333% - 20px);
+                max-width: calc(33.333% - 20px); /* Garante que 3 cards caibam na linha */
+            }
+        }
+
+        @media (max-width: 768px) { /* Em tablets, eles podem empilhar de 2 em 2 */
+            .plans-container {
+                gap: 20px;
+                justify-content: center; /* Centraliza quando empilham */
+            }
+            .plan-card {
+                flex: 1 1 calc(50% - 20px); /* Tenta ocupar 50% da largura (2 cards por linha) */
+                max-width: calc(50% - 20px);
+            }
+        }
+
+        @media (max-width: 500px) { /* Em celulares, eles empilham um por um */
+            .plans-container {
+                flex-direction: column; /* Força o empilhamento vertical */
+                align-items: center; /* Centraliza os cards empilhados */
+                gap: 25px; /* Espaço entre os cards empilhados */
+            }
+            .plan-card {
+                flex: 1 1 90%; /* Ocupa a maior parte da largura da tela */
+                max-width: 300px; /* Limita a largura em telas muito pequenas para não esticar demais */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Escolha Seu Plano <span style="color:#007BFF;">Perfeito</span></h1>
+        <p class="subtitle">Desbloqueie um mundo de entretenimento com nossos planos flexíveis.</p>
+        <div class="plans-container">
+            <div class="plan-card basic">
+                <h3>Plano Basic</h3>
+                <p class="price">R$ 19,90<br><span style="font-size: 0.5em; color: #aaa;">/mês</span></p>
+                <ul>
+                    <li>Acesso a filmes e séries</li>
+                    <li>Qualidade padrão (SD)</li>
+                    <li>1 tela simultânea</li>
+                </ul>
+                <button class="choose-button" onclick="window.location.href='catalogo.html?plan=basic'">Escolher Agora</button>
+            </div>
+            <div class="plan-card premium">
+                <h3>Plano Premium</h3>
+                <p class="price">R$ 34,90<br><span style="font-size: 0.5em; color: #aaa;">/mês</span></p>
+                <ul>
+                    <li>Acesso a filmes e séries</li>
+                    <li>Qualidade HD</li>
+                    <li>2 telas simultâneas</li>
+                </ul>
+                <button class="choose-button" onclick="window.location.href='catalogo.html?plan=premium'">Escolher Agora</button>
+            </div>
+            <div class="plan-card gold">
+                <h3>Plano Gold</h3>
+                <p class="price">R$ 49,90<br><span style="font-size: 0.5em; color: #aaa;">/mês</span></p>
+                <ul>
+                    <li>Acesso a filmes e séries</li>
+                    <li>Qualidade 4K Ultra HD</li>
+                    <li>4 telas simultâneas</li>
+                    <li>Conteúdo exclusivo</li>
+                    <li>Download para assistir offline</li>
+                </ul>
+                <button class="choose-button" onclick="window.location.href='catalogo.html?plan=gold'">Escolher Agora</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
